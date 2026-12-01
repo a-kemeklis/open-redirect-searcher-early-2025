@@ -8,21 +8,15 @@
 
 ### How to use it:
 
-The script will crawl your website and analyze the various URLs it finds. It will flag URLs which may be open redirects for manual analysis.
-
-This Python script can be downloaded and run to test your website with:
+The script will crawl your website and analyze the various URLs it finds. It will flag URLs which may be open redirects for manual analysis. This Python script can be downloaded and run to test your website with:
 
     python3 open_redirect_searcher.py https://www.your_website.com/
     
-
 An ./outputs directory will be created (in the directory you run the script from), and it will contain a **log_...** file for your site!
 
 ### How it works:
 
 This script starts by loading a single the base URL provided (for example, https://www.your_website.com), analyzing the URL for any open redirect, extracting any new URLs found and adding them to a crawl queue, selecting a new URL to check from the crawl queue, and repeating the process. The script maintains a save state which can be loaded. URLs are selected randomly with a bias added towards more unique URLs (a custom uniqueness scoring algorithm is implemented)!
-
-
-
 
 ```mermaid
 flowchart TD

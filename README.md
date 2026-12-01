@@ -32,7 +32,7 @@ flowchart TD
     cond1 -- yes --> op2[Add the current URL as a potential finding to the ./output/log_... file]
     op2 --> op3[Extract new URLs and add to queue]
     op3 --> cond2{Any URLs left in the queue?}
-    cond2 -- yes --> op4[Select new current URL randomly (unique-biased) from queue]
+    cond2 -- yes --> op4[Select new current URL randomly and unique-biased from queue]
     op4 --> op1
     cond2 -- no --> e([Exit])
 ```

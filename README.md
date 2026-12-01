@@ -21,21 +21,20 @@ An ./outputs directory will be created (in the directory you run the script from
 
 This script starts by loading a single the base URL provided (for example, https://www.your_website.com), analyzing the URL for any open redirect, extracting any new URLs found and adding them to a crawl queue, selecting a new URL to check from the crawl queue, and repeating the process. The script maintains a save state which can be loaded. URLs are selected randomly with a bias added towards more unique URLs (a custom uniqueness scoring algorithm is implemented)!
 
-```flow
-st=>start: Add base URL to queue and select as current URL
-op1=>operation: Load current URL
-cond1=>condition: Is current URL a potential open redirect?
-op2=>operation: Add the current URL as a potential finding to the ./output/log_... file
-op3=>operation: Extract new URLs and add to queue
-cond2=>condition: Any URLs left in the queue?
-op4=>operation: Select new current URL randomly (unique-biased) from queue
-e=>end: Exit
 
-st->op1->cond1
-cond1(yes)->op2->op3->cond2
-cond1(no)->op3->cond2
-cond2(yes)->op4->op1
-cond2(no)->e
+
+
+```mermaid
+flowchart TD
+    st([Add base URL to queue and select as current URL]) --> op1[Load current URL]
+    op1 --> cond1{Is current a potential open redirect?}
+    cond1 -- no --> op3
+    cond1 -- yes --> op2[Add the current URL as a potential finding to the ./output/log_... file]
+    op2 --> op3[Extract new URLs and add to queue]
+    op3 --> cond2{Any URLs left in the queue?}
+    cond2 -- yes --> op4[Select new current URL randomly (unique-biased) from queue]
+    op4 --> op1
+    cond2 -- no --> e([Exit])
 ```
 
 ### More details:

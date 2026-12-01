@@ -37,3 +37,5 @@ This tool was written in early 2025 (before LLMs got so good)! Now, AI has made 
 **Attention website owners:** Please do not consider this tool to perform an extensive review of your website... much stronger AI-augmented tools can perform much more thorough crawling of your website.
 
 If you are interested in more thorough security analysis of your website, please get in touch with me here https://www.linkedin.com/in/andrew-kemeklis-b27b11247/ on LinkedIn! I am happy to help websites that are just getting started, nonprofit, etc. without any need for payment!
+
+Let's make the web safer!
